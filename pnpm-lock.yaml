@@ -9,31 +9,31 @@ importers:
   .:
     devDependencies:
       '@types/node':
-        specifier: 26.6.12
+        specifier: ^26.6.12
         version: 26.6.12
       del-cli:
-        specifier: 8.0.1
+        specifier: ^8.0.1
         version: 8.0.1
       esbuild:
-        specifier: 0.28.2
+        specifier: ^0.28.2
         version: 0.28.2
       eslint:
-        specifier: 10.17.0
+        specifier: ^10.17.0
         version: 10.17.0(supports-color@5.5.0)
       eslint-config-aether:
-        specifier: 3.4.3
+        specifier: ^3.4.3
         version: 3.4.3(eslint@10.17.0(supports-color@5.5.0))(supports-color@5.5.0)(typescript@6.0.3)
       npm-run-all:
-        specifier: 4.1.5
+        specifier: ^4.1.5
         version: 4.1.5
       typedoc:
-        specifier: 0.28.20
+        specifier: ^0.28.20
         version: 0.28.20(typescript@6.0.3)
       typedoc-plugin-mdn-links:
-        specifier: 5.1.1
+        specifier: ^5.1.1
         version: 5.1.1(typedoc@0.28.20(typescript@6.0.3))
       typescript:
-        specifier: 6.0.3
+        specifier: ^6.0.3
         version: 6.0.3
 
 packages:
