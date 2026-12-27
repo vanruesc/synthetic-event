@@ -1,6 +1,6 @@
 {
 	"name": "synthetic-event",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"description": "A collection of base classes for custom events and event targets.",
 	"license": "Zlib",
 	"author": "Raoul van Rüschen <vanruesc@outlook.de>",
