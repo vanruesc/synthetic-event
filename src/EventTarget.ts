@@ -14,38 +14,16 @@ import type {
 export class EventTarget<TEventMap extends object = object> {
 
 	/**
-	 * @see {@link listenerFunctions}
-	 */
-
-	private _listenerFunctions?: Map<string, Set<StoredListener<TEventMap>>>;
-
-	/**
-	 * @see {@link listenerFunctions}
-	 */
-
-	private _listenerObjects?: Map<string, Set<StoredListenerObject<TEventMap>>>;
-
-	/**
 	 * A collection of event listener functions.
 	 */
 
-	protected get listenerFunctions(): Map<string, Set<StoredListener<TEventMap>>> {
-
-		this._listenerFunctions ??= new Map();
-		return this._listenerFunctions;
-
-	}
+	protected readonly listenerFunctions = new Map<string, Set<StoredListener<TEventMap>>>();
 
 	/**
 	 * A collection of event listener objects.
 	 */
 
-	protected get listenerObjects(): Map<string, Set<StoredListenerObject<TEventMap>>> {
-
-		this._listenerObjects ??= new Map();
-		return this._listenerObjects;
-
-	}
+	protected readonly listenerObjects = new Map<string, Set<StoredListenerObject<TEventMap>>>();
 
 	/**
 	 * Selects the listener map that corresponds to the given listener.
@@ -133,11 +111,10 @@ export class EventTarget<TEventMap extends object = object> {
 		target: EventTarget<TEventMap> = this
 	): void {
 
-		const listenerFunctions = target._listenerFunctions?.get(event.type);
-		const listenerObjects = target._listenerObjects?.get(event.type);
-
 		const dispatchedEvent = event as Event<T, EventTarget<TEventMap>> & TEventMap[T];
 		dispatchedEvent.target = target;
+
+		const listenerFunctions = target.listenerFunctions.get(event.type);
 
 		if(listenerFunctions !== undefined) {
 
@@ -148,6 +125,8 @@ export class EventTarget<TEventMap extends object = object> {
 			}
 
 		}
+
+		const listenerObjects = target.listenerObjects.get(event.type);
 
 		if(listenerObjects !== undefined) {
 
