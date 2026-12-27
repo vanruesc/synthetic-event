@@ -30,6 +30,13 @@
 	"files": [
 		"dist"
 	],
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": ">=12 <13",
+			"onFail": "error"
+		}
+	},
 	"devDependencies": {
 		"@types/node": "^26.6.12",
 		"del-cli": "^8.0.1",
