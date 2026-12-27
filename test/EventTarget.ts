@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { Event, EventTarget } from "synthetic-event";
+import { type Event, EventTarget } from "synthetic-event";
 
 interface EventMap {
 
@@ -95,6 +95,33 @@ describe("EventTarget", () => {
 		eventTarget.addEventListener("test", listener1);
 		eventTarget.addEventListener("test", listener2);
 		eventTarget.dispatchEvent({ type: "test" });
+
+	});
+
+	it("can dispatch on a subclass and infer its listener target type", () => {
+
+		class CustomTarget extends EventTarget<EventMap> {
+
+			isCustom(): boolean {
+
+				return true;
+
+			}
+
+		}
+
+		const source = new EventTarget<EventMap>();
+		const target = new CustomTarget();
+		let received = false;
+
+		target.addEventListener("test", (event) => {
+
+			received = event.target?.isCustom() === true;
+
+		});
+
+		source.dispatchEvent({ type: "test" }, target);
+		assert.equal(received, true);
 
 	});
 
