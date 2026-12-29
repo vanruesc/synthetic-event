@@ -3,7 +3,10 @@
 	"version": "2.0.1",
 	"description": "A collection of base classes for custom events and event targets.",
 	"license": "Zlib",
-	"author": "Raoul van Rüschen <vanruesc@outlook.de>",
+	"author": {
+		"name": "Raoul van Rüschen",
+		"email": "vanruesc@outlook.de"
+	},
 	"homepage": "https://github.com/vanruesc/synthetic-event",
 	"repository": "git+https://github.com/vanruesc/synthetic-event.git",
 	"bugs": "https://github.com/vanruesc/synthetic-event/issues",
