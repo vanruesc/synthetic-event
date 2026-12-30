@@ -2,9 +2,8 @@ name: CD
 
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - "v*"
+  release:
+    types: [published]
 
 permissions:
   id-token: write
@@ -21,10 +20,9 @@ jobs:
         with:
           runtime: node@26
           cache: false
-          require-lockfile: true
       - name: Build and test
         run: pnpm test
-      - name: Publish to npm
+      - name: Publish package
         run: |
           package=$(node -p 'require("./package.json").name')
           version=$(node -p 'require("./package.json").version')
